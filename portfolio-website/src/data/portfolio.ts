@@ -40,6 +40,15 @@ export type PlanetInfo = {
   };
 };
 
+export type CaseStudyMedia = {
+  kind: 'image' | 'video';
+  file: string;
+  width: number;
+  height: number;
+};
+
+export type ProjectInfo = PlanetInfo & { title: string; media: CaseStudyMedia };
+
 const DESCRIPTION_PLACEHOLDER =
   'This is a placeholder for the project introduction. Replace it with a short description of the project — the brief, your role, and what made it meaningful. The full case study lives one click away.';
 
@@ -73,13 +82,15 @@ export const ABOUT_PLANET: PlanetInfo = {
   system: { orbitRadius: 34, angle: 1.57, height: -3, speed: 0.01, starZ: STAR_Z },
 };
 
-export const PROJECTS: PlanetInfo[] = [
+export const PROJECTS: ProjectInfo[] = [
   {
     id: 'kepler-9',
     name: 'KEPLER-9',
     kind: 'project',
-    category: 'Project category placeholder',
-    description: DESCRIPTION_PLACEHOLDER,
+    title: 'Off the Menu',
+    category: 'Brand identity',
+    description: 'A visual identity and launch campaign for Papa’s Supper Club.',
+    media: { kind: 'image', file: 'off-the-menu.png', width: 1440, height: 15000 },
     radius: 3.4,
     color: '#c4551e',
     accent: '#ff9d5c',
@@ -92,8 +103,10 @@ export const PROJECTS: PlanetInfo[] = [
     id: 'vela-minor',
     name: 'VELA MINOR',
     kind: 'project',
-    category: 'Project category placeholder',
-    description: DESCRIPTION_PLACEHOLDER,
+    title: 'Easyspace',
+    category: 'Web design',
+    description: 'The Easyspace website design case study.',
+    media: { kind: 'image', file: 'easyspace.jpg', width: 1440, height: 6065 },
     radius: 4.6,
     color: '#223a8f',
     accent: '#4f8dff',
@@ -106,8 +119,10 @@ export const PROJECTS: PlanetInfo[] = [
     id: 'rosa-7',
     name: 'ROSA-7',
     kind: 'project',
-    category: 'Project category placeholder',
-    description: DESCRIPTION_PLACEHOLDER,
+    title: 'Tattav',
+    category: 'Brand identity',
+    description: 'The Tattav branding case study.',
+    media: { kind: 'image', file: 'tattav.jpg', width: 1920, height: 14467 },
     radius: 2.4,
     color: '#c22c6e',
     accent: '#ff7ab8',
@@ -120,8 +135,10 @@ export const PROJECTS: PlanetInfo[] = [
     id: 'cygnus-x',
     name: 'CYGNUS X',
     kind: 'project',
-    category: 'Project category placeholder',
-    description: DESCRIPTION_PLACEHOLDER,
+    title: 'Packaging Redesign',
+    category: 'Packaging design',
+    description: 'A case study documenting a packaging redesign.',
+    media: { kind: 'image', file: 'packaging-redesign.jpg', width: 1250, height: 3359 },
     radius: 5.8,
     color: '#3d2a70',
     accent: '#8f6cff',
@@ -133,8 +150,10 @@ export const PROJECTS: PlanetInfo[] = [
     id: 'halcyon',
     name: 'HALCYON',
     kind: 'project',
-    category: 'Project category placeholder',
-    description: DESCRIPTION_PLACEHOLDER,
+    title: 'Sol: The Little Star With Magical Music',
+    category: 'Animation',
+    description: 'An animated short about Sol, a little star.',
+    media: { kind: 'video', file: 'sol.mp4', width: 1920, height: 1026 },
     radius: 7.2,
     color: '#0e5f52',
     accent: '#3fe8c4',

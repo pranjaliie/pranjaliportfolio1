@@ -35,14 +35,15 @@ export default function App() {
   const caseNav = (id: string) => {
     const i = projectIndex(id);
     return {
-      prevName: i > 0 ? PROJECTS[i - 1].name : null,
-      nextName: i < PROJECTS.length - 1 ? PROJECTS[i + 1].name : null,
+      prevName: i > 0 ? PROJECTS[i - 1].title : null,
+      nextName: i < PROJECTS.length - 1 ? PROJECTS[i + 1].title : null,
       onPrev: () => i > 0 && openCase(PROJECTS[i - 1].id),
       onNext: () => i < PROJECTS.length - 1 && openCase(PROJECTS[i + 1].id),
     };
   };
 
   const selected = 'id' in screen ? getPlanet(screen.id) : undefined;
+  const project = PROJECTS.find(({ id }) => id === selected?.id);
 
   const launch = () => {
     setLaunched(true);
@@ -82,26 +83,20 @@ export default function App() {
       )}
 
       <div key={screen.name} className="animate-in">
-        {screen.name === 'planet-entry' && selected && (
+        {screen.name === 'planet-entry' && project && (
           <PlanetEntry
-            planetName={selected.name}
-            category={selected.category}
-            description={selected.description}
-            color={selected.color}
-            accent={selected.accent}
+            planetName={project.title}
+            category={project.category}
+            description={project.description}
+            color={project.color}
+            accent={project.accent}
             onBack={goSystem}
-            onEnter={() => openCase(selected.id)}
+            onEnter={() => openCase(project.id)}
           />
         )}
 
-        {screen.name === 'case-study' && selected && (
-          <CaseStudy
-            planetName={selected.name}
-            category={selected.category}
-            accent={selected.accent}
-            nav={caseNav(selected.id)}
-            onBack={goSystem}
-          />
+        {screen.name === 'case-study' && project && (
+          <CaseStudy key={project.id} project={project} nav={caseNav(project.id)} onBack={goSystem} />
         )}
 
         {screen.name === 'about' && <About onBack={goSystem} />}

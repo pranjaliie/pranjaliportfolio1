@@ -1,6 +1,7 @@
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import type { ProjectInfo } from '@/data/portfolio';
 
-export type CaseStudyNav = {
+type CaseStudyNav = {
   prevName: string | null;
   nextName: string | null;
   onPrev: () => void;
@@ -8,103 +9,64 @@ export type CaseStudyNav = {
 };
 
 type Props = {
-  planetName: string;
-  category: string;
-  accent: string;
+  project: ProjectInfo;
   nav: CaseStudyNav;
   onBack: () => void;
 };
 
-const SECTIONS = [
-  { id: '01', title: 'Project Introduction', text: 'Placeholder for the project introduction — what the project is and why it exists.' },
-  { id: '02', title: 'Project Brief', text: 'Placeholder for the project brief — the goals, constraints and audience.' },
-  { id: '03', title: 'Research & Ideation', text: 'Placeholder for research and ideation — discovery, insights and early explorations.' },
-  { id: '04', title: 'Design Process', text: 'Placeholder for the design process — iterations, decisions and craft.' },
-  { id: '05', title: 'Final Outcome', text: 'Placeholder for the final outcome — the shipped work and its impact.' },
-];
+export function CaseStudy({ project, nav, onBack }: Props) {
+  const { media, title } = project;
+  const src = `${import.meta.env.BASE_URL}case-studies/${media.file}`;
 
-function ImagePlaceholder({ label }: { label: string }) {
-  return (
-    <div className="flex aspect-[16/9] w-full items-center justify-center border border-white/10 bg-white/[0.03]">
-      <span className="text-[10px] uppercase tracking-[0.3em] text-white/30">{label}</span>
-    </div>
-  );
-}
-
-export function CaseStudy({ planetName, category, accent, nav, onBack }: Props) {
   return (
     <div className="absolute inset-0 z-20 overflow-y-auto bg-[#05030e]">
-      <div
-        className="pointer-events-none fixed inset-x-0 top-0 h-px opacity-70"
-        style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
-      />
-
-      <div className="mx-auto max-w-4xl px-6 py-12 md:px-10 md:py-16">
-        <button
-          onClick={onBack}
-          className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-cyan-200"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" strokeWidth={1.5} />
+      <header className="px-4 py-3">
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-sm text-white">
+          <ArrowLeft size={16} aria-hidden="true" />
           Back to solar system
         </button>
+      </header>
 
-        <header className="mt-12 border-b border-white/10 pb-10">
-          <p className="text-[10px] uppercase tracking-[0.35em]" style={{ color: accent }}>
-            {category}
-          </p>
-          <h1 className="mt-4 text-4xl font-light uppercase tracking-tight text-white md:text-6xl">
-            {planetName}
-          </h1>
-        </header>
+      <main className="m-0 p-0">
+        <h1 className="sr-only">{title}</h1>
+        {media.kind === 'image' ? (
+          <img
+            src={src}
+            alt={`${title} case study`}
+            width={media.width}
+            height={media.height}
+            className="m-0 block h-auto w-full border-0 p-0"
+          />
+        ) : (
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={title}
+            width={media.width}
+            height={media.height}
+            className="block h-auto max-h-[80vh] w-full bg-black"
+          >
+            <source src={src} type="video/mp4" />
+            <a href={src}>Download the animation</a>
+          </video>
+        )}
+      </main>
 
-        <main className="mt-14 space-y-20">
-          {SECTIONS.map((s, i) => (
-            <section key={s.id} className="grid gap-8 md:grid-cols-[80px_1fr]">
-              <span className="font-mono text-xs text-white/25 md:pt-2">{s.id}</span>
-              <div>
-                <h2 className="text-2xl font-light tracking-tight text-white md:text-3xl">{s.title}</h2>
-                <p className="mt-4 max-w-2xl text-sm font-light leading-relaxed tracking-wide text-white/60 md:text-base">
-                  {s.text}
-                </p>
-                <div className="mt-8">
-                  <ImagePlaceholder label={`${s.title} image placeholder`} />
-                </div>
-                {i === 4 && (
-                  <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                    <ImagePlaceholder label="Detail 1" />
-                    <ImagePlaceholder label="Detail 2" />
-                  </div>
-                )}
-              </div>
-            </section>
-          ))}
-        </main>
-
-        <nav className="mt-24 flex flex-col gap-4 border-t border-white/10 py-10 sm:flex-row sm:items-center sm:justify-between">
-          <button
-            onClick={nav.onPrev}
-            disabled={!nav.prevName}
-            className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-cyan-200 disabled:opacity-30 disabled:hover:text-white/50"
-          >
-            <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" strokeWidth={1.5} />
-            {nav.prevName ?? 'Previous project'}
+      <nav aria-label="Case studies" className="flex flex-wrap justify-between gap-4 px-4 py-6 text-sm">
+        {nav.prevName && (
+          <button type="button" onClick={nav.onPrev} className="inline-flex items-center gap-2">
+            <ChevronLeft size={16} aria-hidden="true" />
+            {nav.prevName}
           </button>
-          <button
-            onClick={onBack}
-            className="text-[10px] uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-cyan-200"
-          >
-            Back to solar system
+        )}
+        {nav.nextName && (
+          <button type="button" onClick={nav.onNext} className="ml-auto inline-flex items-center gap-2">
+            {nav.nextName}
+            <ChevronRight size={16} aria-hidden="true" />
           </button>
-          <button
-            onClick={nav.onNext}
-            disabled={!nav.nextName}
-            className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-cyan-200 disabled:opacity-30 disabled:hover:text-white/50"
-          >
-            {nav.nextName ?? 'Next project'}
-            <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
-          </button>
-        </nav>
-      </div>
+        )}
+      </nav>
     </div>
   );
 }
