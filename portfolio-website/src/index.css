@@ -36,3 +36,28 @@ canvas {
 .animate-in {
   animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Lightweight, non-WebGL background. */
+.portfolio-starfield {
+  background-color: #05030e;
+  background-image:
+    radial-gradient(ellipse at 74% 28%, rgba(108, 64, 156, .22), transparent 42%),
+    radial-gradient(ellipse at 24% 55%, rgba(24, 64, 122, .22), transparent 48%),
+    radial-gradient(circle, rgba(220, 226, 255, .7) .6px, transparent 1px),
+    radial-gradient(circle, rgba(255, 225, 196, .45) .7px, transparent 1.3px);
+  background-size: auto, auto, 91px 113px, 157px 139px;
+  background-position: center, center, 0 0, 37px 61px;
+}
+.hero-title > span { display: inline-block; animation: hero-reveal .8s cubic-bezier(.2,.75,.25,1) both; }
+.hero-title > span:last-child { animation-delay: .15s; }
+@keyframes hero-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #ff9d5c;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,9 +1,9 @@
-import { ArrowLeft, Download } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 type Props = { onBack: () => void };
 
 const INTRODUCTION =
-  'I am Pranjali Dimri, a third-year B.Des Interaction Design student with a strong foundation in UI/UX design, branding, visual identity, and marketing. I enjoy creating thoughtful design solutions that combine research, creativity, and functionality. My approach goes beyond aesthetics, focusing on meaningful user experiences, clear visual communication, and attention to detail. I am constantly exploring new ideas, learning new tools, and developing my design practice through academic and professional projects.';
+  'I’m Pranjali Dimri, a B.Des Interaction Design student working across brand identity, editorial design and digital experiences. My five months of professional experience in marketing and publishing complement a design practice rooted in visual storytelling, culture and human-centred thinking.';
 
 const EDUCATION = [
   {
@@ -29,8 +29,13 @@ const SKILL_GROUPS = [
 
 const EXPERIENCE = [
   {
+    title: 'Editorial Design Intern',
+    detail: 'Project CACA · 3 months',
+    points: ['Editorial design within a socially focused publishing organisation.'],
+  },
+  {
     title: 'Graphic Design Intern',
-    detail: 'Communique India · June 2026 – August 2026',
+    detail: 'Communique India · 2 months',
     points: [
       'Contributed to design campaigns for brands including CeraVe, Meta, Kia, Garnier, Lakmé, and Pine Labs.',
       'Designed UI screens and stickers for CeraVe and assisted with carousel designs and presentation decks for Meta.',
@@ -49,7 +54,7 @@ export function About({ onBack }: Props) {
           className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-cyan-200"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" strokeWidth={1.5} />
-          Back to solar system
+          Back to projects
         </button>
 
         <h1 className="mt-12 text-5xl font-light uppercase tracking-tight text-white md:text-7xl">
@@ -69,10 +74,6 @@ export function About({ onBack }: Props) {
                 className="h-full w-full object-cover object-center"
               />
             </div>
-            <button className="group mt-6 inline-flex w-full items-center justify-center gap-3 border border-white/25 bg-white/[0.04] px-8 py-4 text-[11px] uppercase tracking-[0.32em] text-white transition-all duration-300 hover:border-cyan-200/60 hover:bg-cyan-300/10">
-              Resume
-              <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" strokeWidth={1.5} />
-            </button>
           </div>
 
           <div className="space-y-14">
