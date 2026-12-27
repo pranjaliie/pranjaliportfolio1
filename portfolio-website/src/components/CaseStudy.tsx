@@ -23,7 +23,7 @@ export function CaseStudy({ project, nav, onBack }: Props) {
       <header className="px-4 py-3">
         <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-sm text-white">
           <ArrowLeft size={16} aria-hidden="true" />
-          Back to solar system
+          Back to projects
         </button>
       </header>
 
